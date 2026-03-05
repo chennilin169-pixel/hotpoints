@@ -1,0 +1,4 @@
+# Story Conflict Profile
+# 小说热门梗冲突配置
+conflict_type: "story_hotspot"
+description: "用于捕捉小说中的热门冲突梗"
