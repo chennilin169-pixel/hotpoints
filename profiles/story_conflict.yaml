@@ -1,4 +1,82 @@
-# Story Conflict Profile
-# 小说热门梗冲突配置
-conflict_type: "story_hotspot"
-description: "用于捕捉小说中的热门冲突梗"
+profile_id: story_conflict_v1
+name: 小说热门梗（故事梗/桥段/冲突）
+enabled: true
+
+task_mode: hotspot_collection
+time_window_default: 72h
+output_template: templates/feishu_story_hotspot_report.md
+
+sources:
+  primary:
+    - 小红书
+  secondary:
+    - 用户已有文档（可选）
+  note: "V1 先以小红书为主，文档作为补充"
+
+focus_dimensions:
+  - 热门梗型
+  - 冲突结构
+  - 情绪张力点
+  - 评论区读者诉求
+  - 变体空间
+  - 容易踩雷点
+
+seed_keywords:
+  trope_types:
+    - 人设反差
+    - 双强
+    - 破镜重圆
+    - 久别重逢
+    - 暗恋
+    - 先婚后爱
+    - 误会
+    - 身份差
+    - 宿敌变恋人
+    - 同居
+    - 师徒
+    - 青梅青梅/青梅重逢
+    - 追妻火葬场
+  conflict_patterns:
+    - 误会升级
+    - 立场对立
+    - 信任崩塌
+    - 被迫合作
+    - 隐瞒真相
+    - 背叛反转
+    - 保护与牺牲
+    - 选择困境
+  emotional_signals:
+    - 拉扯感
+    - 张力
+    - 酸涩
+    - 破防
+    - 上头
+    - 心疼
+    - 嗑疯了
+    - 代入感
+
+clustering_rules:
+  principle: "按冲突本质与梗型结构聚类，不按表面词句"
+  examples:
+    - "冷脸但偏爱 / 表面疏离实则保护 -> 外冷内热偏爱型"
+    - "误会分开后重逢 / 重逢后试探拉扯 -> 破镜重圆拉扯型"
+
+priority_scoring:
+  method: "qualitative_v1"
+  factors:
+    - 热度
+    - 重复出现频率
+    - 情绪张力强度
+    - 可变体空间
+    - 适配度
+  output: "高/中/低优先级"
+
+risk_notes:
+  - "避免直接照搬现成剧情，重点提炼结构和情绪机制"
+  - "如涉及敏感内容，仅抽象总结，不给细节"
+
+defaults:
+  language: zh-CN
+  style: 结构化、简洁但不偷懒、可用于后续创作
+  include_reader_signals: true
+  include_pitfalls: true
